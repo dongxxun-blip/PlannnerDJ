@@ -63,7 +63,7 @@ h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;font-weight:700}
 .yr input{width:20px;height:20px;accent-color:var(--acc);margin:0}
 </style>
 <header class="top"><div class="wrap">
-  <div class="hrow"><h1>내 플래너</h1><span id="today"></span><span id="clock" aria-label="현재 시각"></span><span id="sync">불러오는 중…</span><button class="lo" id="logout" hidden>로그아웃</button><button class="lo gl" id="loginBtn" hidden>Google 로그인</button></div>
+  <div class="hrow"><h1>Planner</h1><span id="today"></span><span id="clock" aria-label="현재 시각"></span><span id="sync">불러오는 중…</span><button class="lo" id="logout" hidden>로그아웃</button><button class="lo gl" id="loginBtn" hidden>Google 로그인</button></div>
   <div class="dd" id="ddList"></div>
   <form class="ddf" id="ddForm">
     <input class="f" id="ddName" placeholder="디데이 이름 (예: 기말고사)" maxlength="40" required aria-label="디데이 이름">
@@ -316,8 +316,8 @@ li.hb{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px;pad
 </div></section>
 
 <div id="login" hidden><div class="lg">
-  <h1>내 플래너</h1>
-  <p>구글 계정으로 로그인하면 휴대폰과 컴퓨터 어디서든 내 플래너를 이어서 쓸 수 있어요. 내 기록은 나만 볼 수 있어요.</p>
+  <h1>Planner</h1>
+  <p>구글 계정으로 로그인하면 휴대폰과 컴퓨터 어디서든 Planner를 이어서 쓸 수 있어요. 내 기록은 나만 볼 수 있어요.</p>
   <button class="gbtn" id="gLogin"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google 계정으로 로그인</button>
   <p id="lgErr"></p>
   <button class="lo" id="lgClose" hidden>로그인 없이 계속 쓰기</button>
@@ -656,7 +656,7 @@ let lastDay=today();
 function clock(){const n=new Date();$('clock').textContent=n.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit',second:'2-digit'});const t=today();if(t!==lastDay){lastDay=t;render()}}
 clock();setInterval(clock,1000);
 $('goal').addEventListener('change',e=>{const v=Math.max(0,Math.min(24,Math.round((+e.target.value||0)*2)/2));e.target.value=v||'';put('meta',{id:'goal',h:v})});
-setInterval(()=>{if(S.meta.timer){tick();document.title=$('tDisp').textContent+' · 내 플래너'}else if(document.title!=='내 플래너')document.title='내 플래너'},1000);
+setInterval(()=>{if(S.meta.timer){tick();document.title=$('tDisp').textContent+' · Planner'}else if(document.title!=='Planner')document.title='Planner'},1000);
 setInterval(()=>{if(S.meta.timer)rStudy()},60000);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.hasAttribute?.('data-edit'))e.target.blur()});
 document.addEventListener('submit',e=>{
